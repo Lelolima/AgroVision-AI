@@ -1144,3 +1144,11 @@ html, body {
     align-items: center;
     gap: var(--spacing-xs);
 }
+.demo-notice { margin: 0 0 1rem; padding: .8rem 1.1rem; border-radius: .75rem; background: #d1fae5; color: #103b2e; }
+.panel-controls { flex-wrap: wrap; }
+.panel-controls .control-btn { width: auto; padding: .3rem .55rem; }
+.panel-controls .control-btn:disabled { opacity: .55; cursor: not-allowed; }
+.demo-counts { padding-left: 1.5rem; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}

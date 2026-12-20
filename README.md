@@ -1,20 +1,14 @@
 # 🐄 AgroVision AI - Sistema de Monitoramento Pecuário Inteligente
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Docker](https://img.shields.io/badge/docker-ready-blue)](https://www.docker.com/)
+Projeto experimental de visão computacional para monitoramento pecuário, com dashboard de demonstração e código de backend separado.
 
-Sistema de visão computacional para monitoramento de animais em ambientes agrícolas, com detecção, rastreamento, estimativa de peso e classificação de comportamento.
+## O que foi verificado nesta revisão
 
-## 🚀 Funcionalidades
+- **Dashboard web:** reprodução offline interativa de três quadros fictícios, com totais e métricas calculados sobre esses registros. Não mostra inferência ao vivo.
 
-- **Detecção de Animais** - YOLOv5/Ultralytics para detecção em tempo real
-- **Rastreamento Multi-Objeto** - DeepSort para tracking consistente entre frames
-- **Estimativa de Peso** - Modelo LightGBM baseado em dimensões corporais
-- **Classificação de Comportamento** - CNN 3D para identificar padrões (calmo, agitado, alimentando)
-- **API REST** - FastAPI com endpoints para upload e análise de vídeos
-- **Dashboard Web** - Interface com SVGs animados CSS mostrando processamento em tempo real
-- **Edge-Ready** - Otimizado para dispositivos de borda com quantização opcional
+## Escopo experimental do backend
+
+O repositório contém API FastAPI e componentes de detecção, rastreamento, estimativa de peso e classificação de comportamento. O dashboard não chama esses componentes. Modelos treinados, precisão das estimativas, vídeo real, instalação Docker e desempenho em dispositivos de borda não foram validados nesta revisão.
 
 ## 📋 Pré-requisitos
 
@@ -92,15 +86,11 @@ As demais (`DATABASE_URL`, `EDGE_MODE`, `AWS_*`, ...) existem em `Settings` mas 
 
 `/api/results/{job_id}` **não está implementado** (não há persistência).
 
-## 🖥️ Interface Web
+## 🖥️ Demonstração offline no navegador
 
-Acesse o dashboard em `http://localhost:8000/` para visualizar:
+![Três quadros fixos: entrada, grupo e quadro sem registros](docs/fluxo-offline.svg)
 
-- **Feed simulado** com cena de fazenda e vacas animadas
-- **Contadores em tempo real**: total de animais, peso médio, comportamento dominante, tempo de sessão
-- **Painel lateral** com lista de animais detectados com detalhes (ID, peso, comportamento)
-- **Gráfico de atividade por hora**
-- **Log de eventos** com histórico de detecções e alertas
+O SVG é ilustrativo. Para interagir, abra [web/index.html](web/index.html) diretamente no navegador. Use **Avançar**, **Reproduzir**, **Pausar** ou **Reiniciar**. Os três quadros fixos exibem 2, 3 e 0 registros, respectivamente. Totais, média e predominância são calculados sobre esses registros fictícios; ausência aparece como sem dados, não como peso zero. Não há acesso à câmera, comunicação com API, modelo executado ou dados reais. O dashboard permanece separado dos endpoints já existentes; esta revisão não valida detecção, pesos, classificação ou instalação do servidor.
 
 ### 📁 Estrutura do Diretório `web/`
 
@@ -110,7 +100,7 @@ web/
 ├── css/
 │   └── styles.css            # Estilos CSS e animações
 ├── js/
-│   └── dashboard.js          # Lógica JavaScript do dashboard (simulação em tempo real)
+│   └── dashboard.js          # Reprodução de três quadros sintéticos fixos
 └── svg/                      # SVGs animados e documentação
     ├── README.md
     ├── index.html
@@ -119,19 +109,15 @@ web/
     └── estatisticas-animadas.svg
 ```
 
-### 🎨 Dashboard Principal (`web/index.html`)
+### Verificação de navegador
 
-Interface principal do sistema com:
+Com Playwright Python e Chromium instalados, execute `python tests/check_dashboard_offline.py`. Use `CHROME_PATH` para informar um Chromium já instalado. O teste abre a página local em modo offline e exercita avanço, pausa, reprodução, reinício e ausência de tráfego.
 
-- **Cabeçalho** com logo e status "Em Tempo Real"
-- **Cards de estatísticas** (total de animais, peso médio, comportamento dominante, tempo de sessão)
-- **Feed de vídeo simulado** com vacas se movendo em cena SVG
-- **Painel lateral** com lista de animais detectados
-- **Gráfico de atividade** e **log de eventos** na parte inferior
+### 🎨 Ilustrações históricas (`web/svg/`)
 
-### 🎨 SVGs Animados (`web/svg/`)
+Estes SVGs antigos são ilustrações de conceito: seus efeitos, medições e gráficos não representam processamento validado.
 
-O projeto inclui **3 SVGs animados** que demonstram visualmente as capacidades do sistema:
+O projeto inclui **3 SVGs animados** para ilustrar o conceito visual, sem validar as capacidades do sistema:
 
 | Arquivo | Descrição | Animações |
 |---------|-----------|-----------|
@@ -139,7 +125,7 @@ O projeto inclui **3 SVGs animados** que demonstram visualmente as capacidades d
 | `web/svg/deteccao-tempo-real.svg` | Painel detalhado de detecção e tracking | • Bounding boxes com dash animado (`bboxDashMove`)<br>• Pulse para novas detecções (`newDetectionPulse`)<br>• Scanning vertical (`scanVertical`)<br>• Barras de confiança (`confidenceGrow`)<br>• Labels flutuantes (`labelFloat`) |
 | `web/svg/estatisticas-animadas.svg` | Painel de estatísticas e métricas | • Contadores com pulse (`counterTick`)<br>• Gráfico de linha desenhando (`lineDraw`)<br>• Barras expandindo (`barExpand`)<br>• Gráfico de rosca preenchendo (`pieFill`)<br>• Elementos flutuantes (`float`) |
 
-**Para visualizar:** Abra qualquer arquivo SVG diretamente no navegador, acesse `web/svg/index.html` para navegar entre eles, ou visualize via dashboard principal.
+**Para visualizar:** Abra qualquer arquivo SVG diretamente no navegador, acesse `web/svg/index.html` para navegar entre eles.
 
 ## 📊 Estrutura do Projeto
 

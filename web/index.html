@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>🐄 AgroVision AI - Dashboard de Monitoramento</title>
+    <title>AgroVision AI — Reprodução sintética</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="app-container">
@@ -25,13 +23,13 @@
                     </svg>
                     <div class="logo-text">
                         <h1>AgroVision AI</h1>
-                        <span class="subtitle">Monitoramento Pecuário Inteligente</span>
+                        <span class="subtitle">Reprodução offline de dados fictícios</span>
                     </div>
                 </div>
                 <div class="header-status">
                     <div class="status_indicator">
-                        <span class="status-dot live"></span>
-                        <span class="status-text">Em Tempo Real</span>
+                        <span class="status-dot"></span>
+                        <span class="status-text">DEMONSTRAÇÃO SINTÉTICA</span>
                     </div>
                     <span class="version">v2.0.0</span>
                 </div>
@@ -40,6 +38,7 @@
 
         <!-- Main Content -->
         <main class="main-content">
+            <p class="demo-notice">Cenário fixo e fictício. Não há câmera, inferência, pesagem, diagnóstico ou conexão com API nesta página.</p>
             <!-- Stats Cards -->
             <section class="stats-section">
                 <div class="stat-card stat-primary">
@@ -50,7 +49,7 @@
                         </svg>
                     </div>
                     <div class="stat-content">
-                        <span class="stat-label">Total de Animais</span>
+                        <span class="stat-label">Indivíduos no quadro</span>
                         <span class="stat-value" id="total-animals">0</span>
                         <span class="stat-change positive">
                             <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
@@ -59,11 +58,7 @@
                             <span id="animals-change">+0</span>
                         </span>
                     </div>
-                    <div class="stat-sparkline">
-                        <svg viewBox="0 0 100 30" preserveAspectRatio="none">
-                            <polyline class="sparkline-path" points="0,25 20,20 40,22 60,15 80,18 100,12"/>
-                        </svg>
-                    </div>
+
                 </div>
 
                 <div class="stat-card stat-secondary">
@@ -74,15 +69,11 @@
                         </svg>
                     </div>
                     <div class="stat-content">
-                        <span class="stat-label">Peso Médio</span>
+                        <span class="stat-label">Média dos pesos fictícios</span>
                         <span class="stat-value" id="avg-weight">0<span class="unit">kg</span></span>
-                        <span class="stat-change neutral">Estável</span>
+                        <span class="stat-change neutral">Valores da bancada</span>
                     </div>
-                    <div class="stat-sparkline">
-                        <svg viewBox="0 0 100 30" preserveAspectRatio="none">
-                            <polyline class="sparkline-path-secondary" points="0,20 20,18 40,20 60,19 80,21 100,20"/>
-                        </svg>
-                    </div>
+
                 </div>
 
                 <div class="stat-card stat-tertiary">
@@ -94,20 +85,13 @@
                         </svg>
                     </div>
                     <div class="stat-content">
-                        <span class="stat-label">Comportamento</span>
-                        <span class="stat-value behavior-value" id="behavior-status">Calmo</span>
+                        <span class="stat-label">Rótulo do cenário</span>
+                        <span class="stat-value behavior-value" id="behavior-status">—</span>
                         <span class="stat-indicator">
                             <span class="pulse-dot"></span>
                         </span>
                     </div>
-                    <div class="stat-chart">
-                        <svg viewBox="0 0 100 30">
-                            <rect class="bar-chart-bar" x="5" y="15" width="20" height="12"/>
-                            <rect class="bar-chart-bar" x="30" y="10" width="20" height="17"/>
-                            <rect class="bar-chart-bar" x="55" y="18" width="20" height="9"/>
-                            <rect class="bar-chart-bar" x="80" y="8" width="15" height="19"/>
-                        </svg>
-                    </div>
+
                 </div>
 
                 <div class="stat-card stat-quaternary">
@@ -118,19 +102,11 @@
                         </svg>
                     </div>
                     <div class="stat-content">
-                        <span class="stat-label">Tempo de Sessão</span>
-                        <span class="stat-value" id="session-time">00:00</span>
-                        <span class="stat-subtitle">Iniciado agora</span>
+                        <span class="stat-label">Etapa da reprodução</span>
+                        <span class="stat-value" id="session-time">—</span>
+                        <span class="stat-subtitle">Registro sintético</span>
                     </div>
-                    <div class="stat-progress">
-                        <div class="progress-ring">
-                            <svg viewBox="0 0 36 36">
-                                <circle class="progress-ring-bg" cx="18" cy="18" r="16"/>
-                                <circle class="progress-ring-value" cx="18" cy="18" r="16"
-                                        stroke-dasharray="100 100" stroke-dashoffset="0"/>
-                            </svg>
-                        </div>
-                    </div>
+
                 </div>
             </section>
 
@@ -144,25 +120,13 @@
                                 <rect x="2" y="6" width="20" height="12" rx="2"/>
                                 <path d="M10 10L14 12L10 14V10Z"/>
                             </svg>
-                            Feed de Vídeo Simulado
+                            Quadros ilustrados do cenário
                         </h2>
                         <div class="panel-controls">
-                            <button class="control-btn" title="Pausar">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                                    <rect x="6" y="4" width="4" height="16"/>
-                                    <rect x="14" y="4" width="4" height="16"/>
-                                </svg>
-                            </button>
-                            <button class="control-btn active" title="Play">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-                                    <path d="M8 5v14l11-7z"/>
-                                </svg>
-                            </button>
-                            <button class="control-btn" title="Tela cheia">
-                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/>
-                                </svg>
-                            </button>
+                            <button class="control-btn" type="button" id="play-demo">Reproduzir</button>
+                            <button class="control-btn" type="button" id="pause-demo" disabled>Pausar</button>
+                            <button class="control-btn" type="button" id="next-demo">Avançar</button>
+                            <button class="control-btn" type="button" id="reset-demo">Reiniciar</button>
                         </div>
                     </div>
                     <div class="panel-content">
@@ -225,13 +189,8 @@
 
                             <!-- Overlay de status -->
                             <div class="video-overlay">
-                                <div class="fps-counter">
-                                    <span class="fps-label">FPS:</span>
-                                    <span class="fps-value" id="fps-display">30</span>
-                                </div>
                                 <div class="detection-badge">
-                                    <span class="badge-pulse"></span>
-                                    <span id="detection-count">0 detecções</span>
+                                    <span id="detection-count" role="status">Quadro fictício</span>
                                 </div>
                             </div>
                         </div>
@@ -246,7 +205,7 @@
                                 <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
                                 <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
                             </svg>
-                            Detalhes dos Animais
+                            Registros fictícios do quadro
                         </h2>
                     </div>
                     <div class="panel-content">
@@ -254,7 +213,7 @@
                             <!-- Lista de animais será Inserida via JavaScript -->
                             <div class="animal-item placeholder">
                                 <span class="animal-id">#</span>
-                                <span class="animal-info">Aguardando detecção...</span>
+                                <span class="animal-info">Nenhum registro.</span>
                             </div>
                         </div>
                     </div>
@@ -271,43 +230,22 @@
                                 <path d="M3 3v18h18"/>
                                 <path d="M18 9l-5 5-4-4-3 3"/>
                             </svg>
-                            Atividade por Hora
+                            Contagem por quadro visitado
                         </h2>
                     </div>
                     <div class="panel-content">
-                        <div class="activity-chart">
-                            <svg viewBox="0 0 400 150" class="activity-graph">
-                                <defs>
-                                    <linearGradient id="areaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.3"/>
-                                        <stop offset="100%" style="stop-color:#10b981;stop-opacity:0"/>
-                                    </linearGradient>
-                                </defs>
-                                <rect class="chart-bg" x="0" y="0" width="400" height="150"/>
-                                <path class="activity-area" fill="url(#areaGradient)"
-                                      d="M0,150 L0,120 C20,110 40,130 60,100 C80,70 100,90 120,80 C140,70 160,50 180,60 C200,70 220,90 240,80 C260,70 280,50 300,60 C320,70 340,90 360,80 C380,70 400,100 400,100 L400,150 Z"/>
-                                <polyline class="activity-line"
-                                          points="0,120 20,110 40,130 60,100 80,90 100,70 120,80 140,60 160,50 180,60 200,70 220,90 240,80 260,70 280,50 300,60 320,80 340,90 360,80 380,70 400,100"
-                                          fill="none"/>
-                                <g class="chart-axis-x">
-                                    <line x1="0" y1="150" x2="400" y2="150"/>
-                                    <text x="20" y="145" class="axis-label">00:00</text>
-                                    <text x="200" y="145" class="axis-label">12:00</text>
-                                    <text x="380" y="145" class="axis-label">23:59</text>
-                                </g>
-                            </svg>
-                        </div>
+                        <ol id="activity-counts" class="demo-counts"></ol>
                     </div>
                 </div>
 
-                <!-- Log de Eventos -->
+                <!-- Histórico da reprodução -->
                 <div class="panel log-panel">
                     <div class="panel-header">
                         <h2>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                             </svg>
-                            Log de Eventos
+                            Histórico da reprodução
                         </h2>
                     </div>
                     <div class="panel-content">
@@ -315,7 +253,7 @@
                             <div class="log-entry info">
                                 <span class="log-time">--:--:--</span>
                                 <span class="log-badge info">SISTEMA</span>
-                                <span class="log-message">Sistema iniciado. Aguardando detecções...</span>
+                                <span class="log-message">Aguardando reprodução.</span>
                             </div>
                         </div>
                     </div>
@@ -326,27 +264,10 @@
         <!-- Footer -->
         <footer class="footer">
             <div class="footer-content">
-                <span>AgroVision AI © 2024 - Monitoramento Pecuário Inteligente</span>
-                <div class="footer-links">
-                    <a href="#" class="footer-link">Documentação</a>
-                    <a href="#" class="footer-link">API</a>
-                    <a href="#" class="footer-link">GitHub</a>
-                </div>
+                <span>AgroVision AI © 2024 - Reprodução offline de dados fictícios</span>
             </div>
         </footer>
 
-        <!-- Loading Overlay -->
-        <div class="loading-overlay" id="loading-overlay">
-            <div class="loader">
-                <div class="loader-spinner">
-                    <svg viewBox="0 0 40 40">
-                        <circle cx="20" cy="20" r="18" fill="none" stroke-width="4"/>
-                        <circle cx="20" cy="20" r="18" fill="none" stroke-width="4" class="loader-spinner-path"/>
-                    </svg>
-                </div>
-                <span class="loader-text">Carregando...</span>
-            </div>
-        </div>
     </div>
 
     <script src="js/dashboard.js"></script>
